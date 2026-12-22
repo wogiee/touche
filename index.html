@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,"><link rel="preload" as="font" type="font/woff" href="jua.woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=9f01afd82d">
+<link rel="stylesheet" href="style.css?v=17265b8b7b">
 </head>
 <body>
 <header>
@@ -28,7 +28,7 @@
 <div class="lead">
 <div class="label"><i></i> 피아노 스타일 테스트</div>
 <h1>내 연주는<br> <em>누구를</em> 닮았을까?</h1>
-<p>피아노로 좋아하는 곡을 직접 연주해 봐요.<br>한국 피아니스트 9명 중 닮은 한 명을 찾아요.</p>
+<p>좋아하는 곡을 30초만 연주해 봐요.<br>한국 피아니스트 9명 중 닮은 한 명을 찾아요.</p>
 </div>
 <div class="gallery">
 <svg class="staff" viewBox="0 0 600 400" aria-hidden="true"><defs><path id="line" d="M-16 234 Q93 295 273 210 T625 120" fill="none"/></defs><g stroke="#c9b6fa" stroke-width="2.3" opacity=".68"><use href="#line" y="-34"/><use href="#line" y="-17"/><use href="#line"/><use href="#line" y="17"/><use href="#line" y="34"/></g></svg>
@@ -36,6 +36,7 @@
 <div id="dots" role="group" aria-label="피아니스트 카드 모음"></div>
 </div>
 <div class="start">
+<p id="duetStart" class="duet" hidden></p>
 <div class="actions">
 <div id="length" role="group" aria-label="녹음 시간"><button aria-pressed="true" data-sec="30">30초</button><button aria-pressed="false" data-sec="60">1분</button></div>
 <button class="primary" id="mic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>녹음 시작</button></div>
@@ -46,11 +47,14 @@
 </section>
 <section id="record" hidden class="panel"><div id="recState" class="label" role="status">녹음 준비</div><h2 id="recHead">연주를 준비해 주세요</h2><strong id="clock">0:00</strong><meter id="level" min="0" max="1" aria-label="마이크 입력 크기"></meter><p id="recHint"></p><div class="actions"><button class="primary" id="stop">여기까지 분석</button><button id="cancel">취소</button></div></section>
 <div id="status" role="status"></div>
+<div id="browserHelp" hidden><p>앱 안에서 열었다면 메뉴에서 ‘외부 브라우저로 열기’를 선택하세요. Chrome이나 Safari에서 마이크 권한을 허용해 주세요.</p>
+<button id="copyBrowser" class="text">브라우저에서 열 주소 복사</button><input id="browserAddress" readonly hidden aria-label="브라우저에서 열 주소"></div>
 
 <section id="out" hidden>
 <div id="resultGrid">
 <section class="panel winner"><div class="label" id="mode"></div><div class="resultIdentity"><div id="portrait"></div><div><h1 id="styleHead" tabindex="-1"></h1><div id="nickname"></div></div></div><p id="reason"></p><p id="common"></p><p class="fine" id="caveat"></p>
-<button id="tryNow" class="primary" hidden>나도 30초 연주해 보기</button>
+<p id="duetResult" class="duet" hidden></p>
+<button id="tryNow" class="primary" hidden>나도 30초 연주하고 비교하기</button>
 <button id="directTalk" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C5.8 2 1 5.9 1 10.8c0 3.1 2 5.8 5.1 7.4l-1 3.6c-.1.5.2.7.6.4l4.4-2.8 1.9.1c6.1 0 11-3.9 11-8.7S18.1 2 12 2Z"/></svg>카카오톡으로 공유하기</button>
 <button class="igAction" id="igStory" disabled><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" stroke="currentColor" stroke-width="2.1" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.7"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg><span id="storyLabel">스토리 카드 만드는 중…</span></button>
 <div id="igGuide" class="fine" hidden>
@@ -77,7 +81,14 @@
 <div class="mark"><button>첫 화음<span></span></button><button>최고음<span></span></button><button>하행 첫 음<span></span></button></div><button id="compare" class="text">이 시각으로 비교</button><button id="restore">초기화</button><p id="err" role="status"></p></details>
 </div>
 </section>
+<button id="preferences" class="text">익명 통계 설정</button>
 </main>
+<dialog id="privacy" aria-labelledby="privacyTitle"><form method="dialog"><button aria-label="설정 닫기" class="close">×</button></form>
+<h2 id="privacyTitle">익명 통계 설정</h2>
+<p>녹음과 개인별 점수는 통계 서버로 보내지 않아요.</p>
+<p>방문 경로, 녹음 시작·완료, 나온 피아니스트, 공유 버튼 클릭을 집계해요. 같은 브라우저의 중복 참여를 구분하는 무작위 번호는 7일마다 바뀌어요.</p>
+<label class="storyCheck"><input type="checkbox" id="disableCounts">이 브라우저에서 참여 통계 끄기</label>
+<p class="fine">설정은 이후 이용부터 적용돼요. 브라우저에서 추적 방지를 요청하면 자동으로 꺼져요. 호스팅 서비스의 기본 접속 통계는 별도예요.</p></dialog>
 <dialog id="index"><form method="dialog"><button aria-label="도감 닫기" class="close">×</button></form><h2>피아니스트 도감</h2><p class="fine">카드를 누르면 연주자 이야기와 스타일, 추천곡을 볼 수 있어요.</p><div id="people"></div></dialog>
 <dialog id="profile" aria-labelledby="personName"><form method="dialog"><button type="button" id="prevBio" aria-label="이전 연주자">‹</button><span id="bioCount"></span><button type="button" id="nextBio" aria-label="다음 연주자">›</button><button aria-label="캐릭터 닫기" class="close">×</button></form><div id="profileBody"></div></dialog>
 <dialog id="info"><form method="dialog"><button aria-label="분석 원리 닫기" class="close">×</button></form>
@@ -128,5 +139,5 @@
 <button id="storyFromCard" aria-haspopup="dialog">인스타 스토리 카드 보기</button>
 <p id="linkNotice" class="fine">링크를 열면 피아니스트와 비교 수치가 보여요. 녹음은 보내지 않아요.</p>
 </dialog>
-<script src="touche.js?v=9f01afd82d"></script>
+<script src="touche.js?v=17265b8b7b"></script>
 </body></html>
